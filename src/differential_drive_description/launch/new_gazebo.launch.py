@@ -8,7 +8,8 @@ from launch.actions import TimerAction
 from launch.substitutions import PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
 from launch.substitutions import LaunchConfiguration
-
+import os
+from ament_index_python.packages import get_package_share_directory
 
 def generate_launch_description():
 
@@ -59,9 +60,20 @@ def generate_launch_description():
             )
         ],
     )
-
+    # Launch the ROS-Gazebo bridge for normal topics
+    bridge_params = os.path.join(get_package_share_directory("differential_drive_description"),'config','gz_bridge.yaml')
+    ros_gz_bridge = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        arguments=[
+            '--ros-args',
+            '-p',
+            f'config_file:={bridge_params}',
+        ]
+    )
     return LaunchDescription([
         robot_state_publisher,
         gazebo,
         spawn_robot,
+        ros_gz_bridge
     ])
