@@ -1,0 +1,111 @@
+<?xml version="1.0" ?>
+<robot name="differential_drive" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find differential_drive_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find differential_drive_description)/urdf/differential_drive.trans" />
+<xacro:include filename="$(find differential_drive_description)/urdf/differential_drive.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.006111441334767972 -3.774523433769729e-17 0.04953958309317294" rpy="0 0 0"/>
+    <mass value="121.05637868947325"/>
+    <inertia ixx="1.067954" iyy="2.443509" izz="3.301452" ixy="-0.0" iyz="-0.0" ixz="0.009228"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find differential_drive_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find differential_drive_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_wheel_1">
+  <inertial>
+    <origin xyz="-4.163336342344337e-17 0.03 0.0" rpy="0 0 0"/>
+    <mass value="5.780039608753095"/>
+    <inertia ixx="0.007379" iyy="0.011289" izz="0.007379" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.1 -0.17 -0.0225" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find differential_drive_description)/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.1 -0.17 -0.0225" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find differential_drive_description)/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_wheel_1">
+  <inertial>
+    <origin xyz="-4.163336342344337e-17 -0.029999999999999943 0.0" rpy="0 0 0"/>
+    <mass value="5.780039608753095"/>
+    <inertia ixx="0.007379" iyy="0.011289" izz="0.007379" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.1 0.17 -0.0225" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find differential_drive_description)/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.1 0.17 -0.0225" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find differential_drive_description)/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lidar_1">
+  <inertial>
+    <origin xyz="0.0 -9.046911093940684e-18 0.012499999999999983" rpy="0 0 0"/>
+    <mass value="0.9864600932271934"/>
+    <inertia ixx="0.000446" iyy="0.000446" izz="0.000789" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.1 0.0 -0.105" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find differential_drive_description)/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.1 0.0 -0.105" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find differential_drive_description)/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 1" type="continuous">
+  <origin xyz="-0.1 0.17 0.0225" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="Revolute 2" type="continuous">
+  <origin xyz="-0.1 -0.17 0.0225" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="Rigid 3" type="fixed">
+  <origin xyz="0.1 0.0 0.105" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="lidar_1"/>
+</joint>
+
+</robot>
