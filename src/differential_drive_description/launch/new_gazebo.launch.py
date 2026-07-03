@@ -1,5 +1,5 @@
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import IncludeLaunchDescription,DeclareLaunchArgument
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from launch.substitutions import Command
@@ -24,7 +24,19 @@ def generate_launch_description():
         ]),
         value_type=str,
     )
+    default_world = os.path.join(
+        get_package_share_directory("differential_drive_description"),
+        'worlds',
+        'ware_house.world'
+        )    
+    
+    world = LaunchConfiguration('world')
 
+    world_arg = DeclareLaunchArgument(
+        'world',
+        default_value=default_world,
+        description='World to load'
+        )
     robot_state_publisher = Node(
         package="robot_state_publisher",
         executable="robot_state_publisher",
@@ -41,7 +53,7 @@ def generate_launch_description():
             ])
         ),
         launch_arguments={
-            "gz_args": "-r empty.sdf",
+            "gz_args": ['-r -v4 ', world],
         }.items(),
     )
 
@@ -73,6 +85,7 @@ def generate_launch_description():
     )
     return LaunchDescription([
         robot_state_publisher,
+        world_arg,
         gazebo,
         spawn_robot,
         ros_gz_bridge
